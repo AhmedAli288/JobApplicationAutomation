@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ resume.personal_details.Name }} - Resume</title>
+
+    <style>
+        @page {
+            size: A4;
+            margin: 13mm 17mm;
+        }
+
+        body {
+            font-family: SegoeUI, Helvetica, sans-serif;
+            font-size: 9.6pt;
+            line-height: 1.32;
+            color: #1a1a1a;
+        }
+
+        p { margin: 0; }
+
+        a {
+            color: #16325c;
+            text-decoration: none;
+        }
+
+        /* ---------- HEADER ---------- */
+
+        .cv-header {
+            text-align: center;
+        }
+
+        .cv-header .name {
+            font-family: GeorgiaBold, Times-Bold, serif;
+            font-size: 21pt;
+            font-weight: bold;
+            letter-spacing: 0.5px;
+            color: #1a1a1a;
+            margin: 0 0 4px 0;
+        }
+
+        .cv-header .contact-line {
+            font-size: 9pt;
+            color: #55606b;
+            /* xhtml2pdf drops empty content-less divs entirely (confirmed
+               empirically) — border-bottom on this real text element is what
+               actually draws the header's accent rule. */
+            border-bottom: 2px solid #16325c;
+            padding-bottom: 7px;
+        }
+
+        .cv-header .contact-line a {
+            color: #55606b;
+        }
+
+        /* ---------- SECTIONS ---------- */
+
+        .section-title {
+            font-family: GeorgiaBold, Times-Bold, serif;
+            font-size: 10.6pt;
+            font-weight: bold;
+            letter-spacing: 1.4px;
+            color: #16325c;
+            border-bottom: 1px solid #c9d2db;
+            padding-bottom: 2px;
+            margin: 12px 0 6px 0;
+        }
+
+        .summary-text {
+            text-align: justify;
+        }
+
+        /* ---------- SKILLS ---------- */
+
+        table.skills-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table.skills-table td {
+            padding: 1px 0;
+            vertical-align: top;
+            font-size: 9.6pt;
+        }
+
+        table.skills-table td.skill-label {
+            width: 155px;
+            font-weight: bold;
+        }
+
+        /* ---------- ENTRIES (experience / education) ---------- */
+
+        /* xhtml2pdf does not reliably apply margin-bottom on a div before its
+           next sibling — margin-top on the element that STARTS each entry is
+           what actually produces visible spacing here. */
+        table.entry-table {
+            width: 100%;
+            table-layout: fixed;
+            border-collapse: collapse;
+            margin-top: 8px;
+        }
+
+        .entry-block:first-child table.entry-table {
+            margin-top: 0;
+        }
+
+        p.project-title {
+            margin-top: 8px;
+        }
+
+        .entry-block:first-child p.project-title {
+            margin-top: 0;
+        }
+
+        table.entry-table td {
+            vertical-align: baseline;
+            padding: 0;
+        }
+
+        table.entry-table td.entry-role-cell {
+            width: 55%;
+        }
+
+        table.entry-table td.entry-meta-cell {
+            width: 45%;
+        }
+
+        .entry-title {
+            font-weight: bold;
+            font-size: 9.9pt;
+            text-align: left;
+        }
+
+        .entry-company-line {
+            font-size: 9.2pt;
+            color: #16325c;
+            margin-top: 1px;
+        }
+
+        .entry-meta {
+            font-style: italic;
+            font-size: 8.5pt;
+            color: #55606b;
+            text-align: right;
+            white-space: nowrap;
+        }
+
+        .entry-subtitle {
+            font-size: 8.9pt;
+            color: #55606b;
+            margin-top: 1px;
+        }
+
+        ul.bullets {
+            margin: 3px 0 0 16px;
+            padding: 0;
+            list-style-type: disc;
+        }
+
+        ul.bullets li {
+            font-size: 9.6pt;
+            margin-bottom: 1.5px;
+        }
+
+        /* ---------- CERTIFICATIONS ---------- */
+
+        table.cert-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        table.cert-table td {
+            padding: 1px 0;
+            font-size: 9.6pt;
+        }
+
+        table.cert-table td.cert-link {
+            text-align: right;
+        }
+
+        /* ---------- LANGUAGES ---------- */
+
+        .languages-line {
+            font-size: 9.6pt;
+        }
+
+        .languages-line .lang-level {
+            color: #55606b;
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <div class="cv-header">
+        <p class="name">{{ resume.personal_details.Name }}</p>
+        <p class="contact-line">
+            {{ resume.personal_details.Email }} &bull;
+            {{ resume.personal_details.Phone_WhatsApp }} &bull;
+            <a href="{{ resume.personal_details.LinkedIn }}">{{ resume.personal_details.LinkedIn | replace('https://', '') | replace('http://', '') | trim('/') }}</a> &bull;
+            <a href="{{ resume.personal_details.Github }}">{{ resume.personal_details.Github | replace('https://', '') | replace('http://', '') | trim('/') }}</a>
+        </p>
+    </div>
+
+    <!-- PROFESSIONAL SUMMARY -->
+    <section>
+        <p class="section-title">Professional Summary</p>
+        <p class="summary-text">{{ resume.professional_summary }}</p>
+    </section>
+
+    <!-- TECHNICAL SKILLS -->
+    <section>
+        <p class="section-title">Technical Skills</p>
+        <table class="skills-table">
+            {% for key, values in resume.technical_skills.items() %}
+            <tr>
+                <td class="skill-label">{{ key|replace('_', ' & ') }}</td>
+                <td>{{ values|join(', ') }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </section>
+
+    <!-- WORK EXPERIENCE -->
+    <section>
+        <p class="section-title">Work Experience</p>
+        {% for job in resume.work_experience %}
+        <div class="entry-block">
+            <table class="entry-table">
+                <tr>
+                    <td class="entry-title entry-role-cell">{{ job.role }}</td>
+                    <td class="entry-meta entry-meta-cell">{{ job.time_period }}</td>
+                </tr>
+            </table>
+            <p class="entry-company-line">{{ job.company }}</p>
+            <ul class="bullets">
+                {% for contribution in job.contributions %}
+                <li>{{ contribution }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+    </section>
+
+    <!-- HIGHLIGHTED PROJECTS -->
+    <section>
+        <p class="section-title">Highlighted Projects</p>
+        {% for proj in resume.highlighted_projects %}
+        <div class="entry-block">
+            <p class="entry-title project-title">{{ proj.project_name }}</p>
+            <ul class="bullets">
+                {% for contribution in proj.contributions %}
+                <li>{{ contribution }}</li>
+                {% endfor %}
+            </ul>
+        </div>
+        {% endfor %}
+    </section>
+
+    <!-- EDUCATION -->
+    <section>
+        <p class="section-title">Education</p>
+        {% for edu in resume.education %}
+        <div class="entry-block">
+            <table class="entry-table">
+                <tr>
+                    <td class="entry-title entry-role-cell">{{ edu.degree }}</td>
+                    <td class="entry-meta entry-meta-cell">{% if edu.time_period %}{{ edu.time_period }}{% endif %}</td>
+                </tr>
+            </table>
+            <p class="entry-company-line">{{ edu.institution }}</p>
+            {% if edu.focus_areas %}<p class="entry-subtitle">Focus Areas: {{ edu.focus_areas|join(', ') }}</p>{% endif %}
+            {% if edu.grade %}<p class="entry-subtitle">Grade: {{ edu.grade }}</p>{% endif %}
+        </div>
+        {% endfor %}
+    </section>
+
+    <!-- CERTIFICATIONS -->
+    <section>
+        <p class="section-title">Certifications</p>
+        <table class="cert-table">
+            {% for cert in resume.certifications %}
+            <tr>
+                <td>{{ cert.name }}</td>
+                <td class="cert-link">{% if cert.link %}<a href="{{ cert.link }}">View Certificate</a>{% endif %}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </section>
+
+    <!-- LANGUAGES -->
+    <section>
+        <p class="section-title">Languages</p>
+        <p class="languages-line">
+            {% for lang in resume.languages %}{{ lang.name }} <span class="lang-level">({{ lang.level }})</span>{% if not loop.last %}&nbsp;&nbsp;&bull;&nbsp;&nbsp;{% endif %}{% endfor %}
+        </p>
+    </section>
+
+</body>
+</html>

@@ -4,8 +4,13 @@ from jinja2 import Environment, FileSystemLoader
 from xhtml2pdf import pisa
 from io import BytesIO
 
-from src.groq_caller import generate_tailored_resume, generate_tailored_cover_letter
-from src.reviewer import review_cv, review_cover_letter
+from src.llm_provider import (
+    generate_tailored_resume,
+    generate_tailored_cover_letter,
+    review_cv,
+    review_cover_letter,
+)
+from src.pdf_fonts import register_fonts
 
 # ---------------------------
 # PDF GENERATION FUNCTIONS
@@ -17,6 +22,7 @@ def render_template(template_file, context):
     return template.render(context)
 
 def generate_pdf_from_html(html_string):
+    register_fonts()
     pdf_io = BytesIO()
     pisa_status = pisa.CreatePDF(html_string, dest=pdf_io)
     if pisa_status.err:

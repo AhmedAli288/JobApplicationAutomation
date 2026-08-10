@@ -17,6 +17,18 @@
   },
   "work_experience": [
     {
+      "role": "Working Student – Software Engineer",
+      "company": "advercharge GmbH",
+      "time_period": "01/2026 – Present | Siegen, Germany",
+      "contributions": [
+        "Working on a computer vision project focused on automotive make recognition, training an image classification model to identify car manufacturers from vehicle photographs.",
+        "Collecting and organizing an image dataset of vehicles across multiple manufacturers to support model training.",
+        "Cleaning and preprocessing raw image data — removing duplicates, correcting mislabeled samples, and standardizing formats — to improve dataset quality and model accuracy.",
+        "Applying Python-based data science and machine learning workflows across the data collection, preprocessing, and model training pipeline.",
+        "Contributing to the development of a company website for issuing customer discounts and promotional vouchers, supporting advercharge's advertising platform."
+      ]
+    },
+    {
       "role": "Software Engineer",
       "company": "LetsRemotify",
       "time_period": "06/2022 – 12/2024 | Remote",

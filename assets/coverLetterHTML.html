@@ -4,17 +4,27 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <title>Cover Letter - Muhammad Ahmed Ali</title>
+
   <style>
     @page {
       size: A4;
       margin: 18mm 20mm;
     }
 
+    :root {
+      --ink: #1a1a1a;
+      --muted: #55606b;
+      --accent: #16325c;
+      --rule: #c9d2db;
+    }
+
+    * { box-sizing: border-box; }
+
     body {
-      font-family: "DejaVu Sans", "Helvetica", Arial, sans-serif;
-      font-size: 12pt;
-      line-height: 1.4;
-      color: #111;
+      font-family: "Segoe UI", Calibri, Arial, "Helvetica Neue", sans-serif;
+      font-size: 10.8pt;
+      line-height: 1.45;
+      color: var(--ink);
     }
 
     .container {
@@ -22,113 +32,182 @@
       margin: 0 auto;
     }
 
-    header {
-      margin-bottom: 18px;
-    }
+    p { margin: 0 0 11px 0; }
 
-    .sender {
+    a { color: var(--accent); text-decoration: none; }
+
+    /* ---------- SENDER ---------- */
+
+    .sender-block {
       text-align: right;
-      white-space: pre-line;
-      margin-bottom: 6px;
-      line-height: 0.75; /* visually ≈ 0.3px gap between lines */
     }
 
-    .sender strong {
-      font-weight: bold;
-      line-height: 1.15; /* slight space below name */
+    .sender-block .sender-name {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 13pt;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 4px;
     }
 
-    .recipient {
-      font-weight: bold;
+    .sender-block .sender-details {
+      font-size: 9.3pt;
+      color: var(--muted);
+      line-height: 1.45;
+      margin-bottom: 0;
+    }
+
+    header .rule {
+      height: 1.5px;
+      background: var(--accent);
       margin-top: 10px;
+      margin-bottom: 20px;
+    }
+
+    /* ---------- RECIPIENT ---------- */
+
+    .recipient-block {
+      margin-bottom: 22px;
+    }
+
+    .recipient-block .company-name {
+      font-weight: 700;
+      font-size: 10.8pt;
+      margin-bottom: 1px;
+    }
+
+    .recipient-block .contact-person {
+      font-size: 9.6pt;
+      color: var(--muted);
+      margin-bottom: 0;
+    }
+
+    /* ---------- DATE + SUBJECT ---------- */
+
+    .date-line {
+      text-align: right;
+      font-size: 9.8pt;
+      color: var(--muted);
       margin-bottom: 14px;
     }
 
-    .meta {
-      margin-bottom: 18px;
+    .subject {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-weight: 700;
+      font-size: 11.3pt;
+      color: var(--ink);
+      border-bottom: 1px solid var(--rule);
+      padding-bottom: 8px;
+      margin-bottom: 20px;
     }
 
-    .date {
-      text-align: right;
-      margin-top: 5px;
-      margin-bottom: 10px;
+    /* ---------- BODY ---------- */
+
+    main p {
+      text-align: justify;
     }
 
-    h1 {
-      font-size: 14pt;
-      margin: 0 0 6px 0;
-      font-weight: normal; /* Betreff not bold */
-    }
-
-    p {
-      margin: 0 0 12px 0;
+    p.salutation {
+      font-weight: 700;
+      text-align: left;
     }
 
     ul.bullets {
-      margin: 0 0 12px 20px;
+      margin: 0 0 12px 16px;
+      padding: 0;
+      list-style: none;
     }
 
     ul.bullets li {
-      list-style: disc;
-      margin-bottom: 6px;
+      position: relative;
+      padding-left: 4px;
+      margin-bottom: 7px;
+      text-align: justify;
     }
 
-    .signature {
-      margin-top: 32px;
+    ul.bullets li::before {
+      content: "\2013";
+      position: absolute;
+      left: -14px;
+      color: var(--accent);
     }
 
-    .signature img {
-      height: 55px; /* adjust to actual signature */
+    /* ---------- SIGNATURE ---------- */
+
+    .signature-block {
+      margin-top: 28px;
+    }
+
+    .signature-block p.closing {
+      margin-bottom: 2px;
+    }
+
+    .signature-block img {
+      height: 50px;
       display: block;
-      margin-bottom: 4px;
+      margin: 6px 0 4px 0;
+    }
+
+    .signature-block p.closing-name {
+      margin-bottom: 0;
+    }
+
+    .enclosures {
+      margin-top: 26px;
+      padding-top: 8px;
+      border-top: 1px solid var(--rule);
+      font-size: 9.3pt;
+      color: var(--muted);
     }
   </style>
 </head>
 <body>
   <div class="container">
     <header>
-      <div class="sender">
-        <strong>Muhammad Ahmed Ali</strong><br>
-        Adolf-Reichwein-Str. 11<br>
-        57076 Siegen<br>
-        +49-15228596456<br>
-        muhammad4.ali@student.uni-siegen.de
+      <div class="sender-block">
+        <p class="sender-name">Muhammad Ahmed Ali</p>
+        <p class="sender-details">
+          Adolf-Reichwein-Str. 11<br>
+          57076 Siegen<br>
+          +49-15228596456<br>
+          muhammad4.ali@student.uni-siegen.de
+        </p>
       </div>
-
-      <div class="recipient">
-        advercharge GmbH
-      </div>
-
-      <div class="meta">
-        <div><strong>Betreff:</strong> Initiativbewerbung als Werkstudent (m/w/d) im Bereich IT / Technische Systementwicklung</div>
-        <div class="date">22.10.2025, Siegen</div>
-      </div>
+      <div class="rule"></div>
     </header>
 
+    <div class="recipient-block">
+      <p class="company-name">advercharge GmbH</p>
+      <p class="contact-person">z. Hd. Frau Mittas</p>
+    </div>
+
+    <p class="date-line">Siegen, 22.10.2025</p>
+
+    <p class="subject">Initiativbewerbung als Werkstudent (m/w/d) im Bereich IT / Technische Systementwicklung</p>
+
     <main>
-      <p><strong>Sehr geehrte Frau Mittas,</strong></p>
+      <p class="salutation">Sehr geehrte Frau Mittas,</p>
 
-      <p>durch Ihre Anzeige wurde ich auf die Möglichkeit aufmerksam, als Werkstudent Teil der eltherm Group zu werden. Als Masterstudent der Informatik an der Universität Siegen und aufgrund der Nähe zu Burbach freue ich mich besonders auf die Chance, mein Wissen in einem technisch anspruchsvollen Umfeld, das in den erneuerbaren Energien tätig ist, einzubringen.</p>
+      <p>durch Ihre Anzeige wurde ich auf die M&ouml;glichkeit aufmerksam, als Werkstudent Teil der eltherm Group zu werden. Als Masterstudent der Informatik an der Universit&auml;t Siegen und aufgrund der N&auml;he zu Burbach freue ich mich besonders auf die Chance, mein Wissen in einem technisch anspruchsvollen Umfeld, das in den erneuerbaren Energien t&auml;tig ist, einzubringen.</p>
 
-      <p><strong>Mein gewünschter Einsatzbereich:</strong> Ich möchte mich aktiv in Ihrer IT-Abteilung oder der technischen Systementwicklung engagieren. Mein Profil ist dafür ideal:</p>
+      <p><strong>Mein gew&uuml;nschter Einsatzbereich:</strong> Ich m&ouml;chte mich aktiv in Ihrer IT-Abteilung oder der technischen Systementwicklung engagieren. Mein Profil ist daf&uuml;r ideal:</p>
 
       <ul class="bullets">
-        <li><strong>Backend-Entwicklung:</strong> Ich verfüge über Erfahrung in der Entwicklung mit .NET (C#), Node.js und RESTful APIs, was für interne Tools oder die Anbindung externer Dienste nützlich ist.</li>
-        <li><strong>Systemarchitektur:</strong> Durch die Arbeit mit Docker und dem Design skalierbarer Architekturen kann ich bei der Pflege und Weiterentwicklung Ihrer industriellen IT-Lösungen unterstützen.</li>
+        <li><strong>Backend-Entwicklung:</strong> Ich verf&uuml;ge &uuml;ber Erfahrung in der Entwicklung mit .NET (C#), Node.js und RESTful APIs, was f&uuml;r interne Tools oder die Anbindung externer Dienste n&uuml;tzlich ist.</li>
+        <li><strong>Systemarchitektur:</strong> Durch die Arbeit mit Docker und dem Design skalierbarer Architekturen kann ich bei der Pflege und Weiterentwicklung Ihrer industriellen IT-L&ouml;sungen unterst&uuml;tzen.</li>
       </ul>
 
-      <p>Ich bin hochmotiviert, meine Problem-Solving Skills und die Fähigkeit zur eigenständigen Verantwortungsübernahme (wie in Ihrem Profil gewünscht) in Ihr Team einzubringen.</p>
+      <p>Ich bin hochmotiviert, meine Problem-Solving Skills und die F&auml;higkeit zur eigenst&auml;ndigen Verantwortungs&uuml;bernahme (wie in Ihrem Profil gew&uuml;nscht) in Ihr Team einzubringen.</p>
 
-      <p>Ich freue mich darauf, in einem persönlichen Gespräch die potenziellen Projekte in den Bereichen IT oder Technologie zu erörtern.</p>
+      <p>Ich freue mich darauf, in einem pers&ouml;nlichen Gespr&auml;ch die potenziellen Projekte in den Bereichen IT oder Technologie zu er&ouml;rtern.</p>
 
-      <div class="signature">
-        <p><strong>Mit freundlichen Grüßen,</strong></p>
-
-        <!-- Signature image placeholder -->
-        <img src="signature.jpeg" alt="Unterschrift Muhammad Ahmed Ali">
-
-        <p>Muhammad Ahmed Ali</p>
+      <div class="signature-block">
+        <p class="closing">Mit freundlichen Gr&uuml;&szlig;en</p>
+        <img src="Signature.jpeg" alt="Unterschrift Muhammad Ahmed Ali">
+        <p class="closing-name">Muhammad Ahmed Ali</p>
       </div>
+
+      <p class="enclosures">Anlage: Lebenslauf</p>
     </main>
   </div>
 </body>

@@ -8,114 +8,207 @@
     <style>
         @page {
             size: A4;
-            margin: 10mm 20mm;
+            margin: 13mm 17mm;
         }
+
+        /* ================================================================
+           ATS NOTE: this template deliberately uses NO <table> elements
+           anywhere. Tables are a well-documented ATS parsing risk — some
+           parsers read them column-first instead of row-first, silently
+           scrambling role/date/company order. Every layout effect here
+           (label:value alignment, role/date/company grouping) is built with
+           plain sequential <p>/<span> flow instead, verified by extracting
+           text back out of the rendered PDF and checking the reading order
+           matches the visual order exactly.
+           ================================================================ */
+
         body {
-            font-family: Arial, Helvetica, sans-serif;
-            line-height: 1.2;
-            color: #000;
+            font-family: SegoeUI, Helvetica, sans-serif;
+            font-size: 9.6pt;
+            line-height: 1.32;
+            color: #1a1a1a;
         }
 
-        p {
-            font-size: 11pt;
-            margin: 2px 0;
-            color: #000;
-        }
-
-        .sections {
-            font-size: 13pt;
-            margin: 15px 0 10px 0;
-            color: #000;
-            font-weight: bold;
-            font-style: italic;
-        }
-
-        ul {
-            margin-top: 5px;
-            margin-left: 20px;
-            padding-left: 0;
-            list-style-type: disc;
-        }
-
-        ul li {
-            font-size: 11pt;
-            margin-bottom: 2px;
-        }
-
-        strong {
-            font-size: 12pt;
-        }
-
-        section {
-            margin-bottom: 20px;
-        }
+        p { margin: 0; }
 
         a {
-            color: #005f99;
+            color: #16325c;
             text-decoration: none;
         }
 
-        a:hover {
-            text-decoration: underline;
+        /* ---------- HEADER ---------- */
+
+        .cv-header {
+            text-align: center;
         }
 
-        .job, .project {
-            margin-left: 5px;
-        }
-
-        .job-meta {
-            margin-bottom: 5px;
-            font-size: 11pt;
-        }
-
-        .job-company-name {
+        .cv-header .name {
+            font-family: GeorgiaBold, Times-Bold, serif;
+            font-size: 21pt;
             font-weight: bold;
-            flex-grow: 1;
+            letter-spacing: 0.5px;
+            color: #1a1a1a;
+            margin: 0 0 4px 0;
         }
 
-        .job-duration {
-            flex-shrink: 0;
+        .cv-header .contact-line {
+            font-size: 9pt;
+            color: #55606b;
+            /* xhtml2pdf drops empty content-less divs entirely (confirmed
+               empirically) — border-bottom on this real text element is what
+               actually draws the header's accent rule. */
+            border-bottom: 2px solid #16325c;
+            padding-bottom: 7px;
+        }
+
+        .cv-header .contact-line a {
+            color: #55606b;
+        }
+
+        /* ---------- SECTIONS ---------- */
+
+        .section-title {
+            font-family: GeorgiaBold, Times-Bold, serif;
+            font-size: 10.6pt;
+            font-weight: bold;
+            letter-spacing: 1.4px;
+            color: #16325c;
+            border-bottom: 1px solid #c9d2db;
+            padding-bottom: 2px;
+            margin: 12px 0 6px 0;
+        }
+
+        .summary-text {
+            text-align: justify;
+        }
+
+        /* ---------- SKILLS (hanging indent, no table) ---------- */
+
+        p.skill-row {
+            padding-left: 152px;
+            text-indent: -152px;
+            margin-top: 3px;
+        }
+
+        p.skill-row:first-child {
+            margin-top: 0;
+        }
+
+        .skill-label {
+            font-weight: bold;
+        }
+
+        /* ---------- ENTRIES (experience / education / projects) ---------- */
+
+        /* xhtml2pdf does not reliably apply margin-bottom on a block before
+           its next sibling — margin-top on the element that STARTS each
+           entry is what actually produces visible spacing here. */
+        .entry-title {
+            font-weight: bold;
+            font-size: 9.9pt;
+            margin-top: 8px;
+        }
+
+        .entry-block:first-child .entry-title {
+            margin-top: 0;
+        }
+
+        .entry-meta-line {
+            font-size: 9.2pt;
+            margin-top: 1px;
+        }
+
+        .entry-meta-line .entry-company {
+            color: #16325c;
+        }
+
+        .entry-meta-line .meta-sep {
+            color: #b7c0ca;
+        }
+
+        .entry-meta-line .entry-date {
+            font-style: italic;
+            color: #55606b;
+        }
+
+        .entry-subtitle {
+            font-size: 8.9pt;
+            color: #55606b;
+            margin-top: 1px;
+        }
+
+        ul.bullets {
+            margin: 3px 0 0 16px;
+            padding: 0;
+            list-style-type: disc;
+        }
+
+        ul.bullets li {
+            font-size: 9.6pt;
+            margin-bottom: 1.5px;
+        }
+
+        /* ---------- CERTIFICATIONS (no table) ---------- */
+
+        p.cert-row {
+            margin-top: 3px;
+        }
+
+        p.cert-row:first-child {
+            margin-top: 0;
+        }
+
+        p.cert-row .cert-sep {
+            color: #b7c0ca;
+        }
+
+        /* ---------- LANGUAGES ---------- */
+
+        .languages-line {
+            font-size: 9.6pt;
+        }
+
+        .languages-line .lang-level {
+            color: #55606b;
         }
     </style>
 </head>
 
 <body>
 
-    <!-- CONTACT SECTION -->
-    <section>
-        <p><strong>{{ resume.personal_details.Name }}</strong></p>
-        <p>Email: {{ resume.personal_details.Email }}</p>
-        <p>Phone: {{ resume.personal_details.Phone_WhatsApp }}</p>
-        <p>LinkedIn: <a href="{{ resume.personal_details.LinkedIn }}">{{ resume.personal_details.LinkedIn }}</a></p>
-        <p>GitHub: <a href="{{ resume.personal_details.Github }}">{{ resume.personal_details.Github }}</a></p>
-    </section>
+    <!-- HEADER -->
+    <div class="cv-header">
+        <p class="name">{{ resume.personal_details.Name }}</p>
+        <p class="contact-line">
+            {{ resume.personal_details.Email }} &bull;
+            {{ resume.personal_details.Phone_WhatsApp }} &bull;
+            <a href="{{ resume.personal_details.LinkedIn }}">{{ resume.personal_details.LinkedIn | replace('https://', '') | replace('http://', '') | trim('/') }}</a> &bull;
+            <a href="{{ resume.personal_details.Github }}">{{ resume.personal_details.Github | replace('https://', '') | replace('http://', '') | trim('/') }}</a>
+        </p>
+    </div>
 
     <!-- PROFESSIONAL SUMMARY -->
     <section>
-        <p class="sections">Professional Summary</p>
-        <p>{{ resume.professional_summary }}</p>
+        <p class="section-title">Professional Summary</p>
+        <p class="summary-text">{{ resume.professional_summary }}</p>
     </section>
 
     <!-- TECHNICAL SKILLS -->
     <section>
-        <p class="sections">Technical Skills</p>
-        <ul>
-            {% for key, values in resume.technical_skills.items() %}
-                <li><strong>{{ key|replace('_', ' & ') }}:</strong> {{ values|join(', ') }}</li>
-            {% endfor %}
-        </ul>
+        <p class="section-title">Technical Skills</p>
+        {% for key, values in resume.technical_skills.items() %}
+        <p class="skill-row"><span class="skill-label">{{ key|replace('_', ' & ') }}:</span> {{ values|join(', ') }}</p>
+        {% endfor %}
     </section>
 
     <!-- WORK EXPERIENCE -->
     <section>
-        <p class="sections">Work Experience</p>
+        <p class="section-title">Work Experience</p>
         {% for job in resume.work_experience %}
-        <div class="job">
-            <p><strong>{{ job.role }} — {{ job.company }}</strong></p>
-            <div class="job-meta">
-                <span class="job-duration">{{ job.time_period }}</span>
-            </div>
-            <ul>
+        <div class="entry-block">
+            <p class="entry-title">{{ job.role }}</p>
+            <p class="entry-meta-line"><span class="entry-company">{{ job.company }}</span><span class="meta-sep">&nbsp;&middot;&nbsp;</span><span class="entry-date">{{ job.time_period }}</span></p>
+            <ul class="bullets">
                 {% for contribution in job.contributions %}
                 <li>{{ contribution }}</li>
                 {% endfor %}
@@ -126,11 +219,11 @@
 
     <!-- HIGHLIGHTED PROJECTS -->
     <section>
-        <p class="sections">Highlighted Projects</p>
+        <p class="section-title">Highlighted Projects</p>
         {% for proj in resume.highlighted_projects %}
-        <div class="project">
-            <p><strong>{{ proj.project_name }}</strong></p>
-            <ul>
+        <div class="entry-block">
+            <p class="entry-title">{{ proj.project_name }}</p>
+            <ul class="bullets">
                 {% for contribution in proj.contributions %}
                 <li>{{ contribution }}</li>
                 {% endfor %}
@@ -141,35 +234,32 @@
 
     <!-- EDUCATION -->
     <section>
-        <p class="sections">Education</p>
+        <p class="section-title">Education</p>
         {% for edu in resume.education %}
-        <p><strong>{{ edu.degree }}</strong> — {{ edu.institution }} {% if edu.time_period %} ({{ edu.time_period }}){% endif %}</p>
-        {% if edu.focus_areas %}<p>Focus Areas: {{ edu.focus_areas|join(', ') }}</p>{% endif %}
-        {% if edu.grade %}<p>Grade: {{ edu.grade }}</p>{% endif %}
+        <div class="entry-block">
+            <p class="entry-title">{{ edu.degree }}</p>
+            <p class="entry-meta-line"><span class="entry-company">{{ edu.institution }}</span>{% if edu.time_period %}<span class="meta-sep">&nbsp;&middot;&nbsp;</span><span class="entry-date">{{ edu.time_period }}</span>{% endif %}</p>
+            {% if edu.focus_areas %}<p class="entry-subtitle">Focus Areas: {{ edu.focus_areas|join(', ') }}</p>{% endif %}
+            {% if edu.grade %}<p class="entry-subtitle">Grade: {{ edu.grade }}</p>{% endif %}
+        </div>
         {% endfor %}
     </section>
 
     <!-- CERTIFICATIONS -->
     <section>
-        <p class="sections">Certifications</p>
-        <ul>
-            {% for cert in resume.certifications %}
-                <li>{{ cert.name }}{% if cert.link %} — <a href="{{ cert.link }}">View</a>{% endif %}</li>
-            {% endfor %}
-        </ul>
+        <p class="section-title">Certifications</p>
+        {% for cert in resume.certifications %}
+        <p class="cert-row">{{ cert.name }}{% if cert.link %} <span class="cert-sep">&mdash;</span> <a href="{{ cert.link }}">View Certificate</a>{% endif %}</p>
+        {% endfor %}
     </section>
 
     <!-- LANGUAGES -->
     <section>
-        <p class="sections">Languages</p>
-        <ul>
-            {% for lang in resume.languages %}
-                <li>{{ lang.name }} — {{ lang.level }}</li>
-            {% endfor %}
-        </ul>
+        <p class="section-title">Languages</p>
+        <p class="languages-line">
+            {% for lang in resume.languages %}{{ lang.name }} <span class="lang-level">({{ lang.level }})</span>{% if not loop.last %}&nbsp;&nbsp;&bull;&nbsp;&nbsp;{% endif %}{% endfor %}
+        </p>
     </section>
-
-
 
 </body>
 </html>
